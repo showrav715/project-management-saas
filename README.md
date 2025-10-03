@@ -1,73 +1,38 @@
-# Project Management SaaS - Complete Installation Guide
+# Project Management SaaS - Installation Guide
 
-# This project is a multi-tenant Project Management SaaS application
-# built with Laravel, React, Vite, TailwindCSS, MySQL, and a queue system.
-# It includes role-based access control, task management, background jobs, 
-# notifications, and a modern React frontend.
+# Requirements:
+# PHP >= 8.2, Composer >= 2, MySQL >= 8.0, Node.js >= 18
+# (Optional) Redis for queues
 
-# Prerequisites (make sure these are installed on your system):
-# - PHP >= 8.2
-# - Composer >= 2
-# - MySQL >= 8.0
-# - Node.js >= 18
-# - (Optional but recommended) Redis for queues
-
-# --------------------------------------------------
-# 1. Clone the repository and install backend dependencies
-# --------------------------------------------------
-git clone https://github.com/yourusername/project-management-saas.git
+# 1. Clone & install backend
+git clone https://github.com/showrav715/project-management-saas.git
 cd project-management-saas
 composer install
 cp .env.example .env
 php artisan key:generate
 
-# --------------------------------------------------
-# 2. Configure your .env file
-# --------------------------------------------------
-# Update database and queue settings, for example:
-DB_CONNECTION=mysql
-DB_HOST=127.0.0.1
-DB_PORT=3306
+# 2. Configure .env
+# Set database & queue connection:
 DB_DATABASE=project_management_saas
 DB_USERNAME=your_username
 DB_PASSWORD=your_password
 QUEUE_CONNECTION=database
 
-# --------------------------------------------------
-# 3. Run database migrations and seeders
-# --------------------------------------------------
-php artisan migrate
+# 3. Setup database
+php artisan migrate --seed
 
-# --------------------------------------------------
-# 4. Install frontend dependencies
-# --------------------------------------------------
+# 4. Install frontend
 npm install
 
-# --------------------------------------------------
-# 5. Start the application (use 3 separate terminals)
-# --------------------------------------------------
+# 5. Run services (in separate terminals)
+php artisan serve         # Laravel app
+php artisan queue:work    # Queue worker
+npm run dev               # React frontend (Vite)
 
-# Terminal 1 - Start Laravel development server
-php artisan serve
+# Access:
+# Backend → http://localhost:8000
+# Frontend → http://localhost:5173
 
-# Terminal 2 - Start the queue worker (for background jobs & notifications)
-php artisan queue:work
-
-# Terminal 3 - Start the Vite development server (for React frontend)
-npm run dev
-
-# --------------------------------------------------
-# 6. Access the application
-# --------------------------------------------------
-# Backend (Laravel API / App): http://localhost:8000
-
-# --------------------------------------------------
-# 7. Production recommendations
-# --------------------------------------------------
-# - Use Redis as the queue driver instead of database for performance
-# - Use Supervisor or Laravel Horizon to manage and monitor queue workers
-# - Configure mail settings in .env to enable task notification emails
-# - Use a web server like Nginx or Caddy as a reverse proxy for Laravel & Vite builds
-
-# --------------------------------------------------
-# Installation and setup complete! 🎉
+# Production tips:
+# Use Redis for queues, run workers with Supervisor or Horizon,
+# configure mail in .env for notifications, and serve with Nginx/Caddy.
